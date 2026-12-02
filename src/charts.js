@@ -36,11 +36,11 @@ export function heatOption(rows,assets,endRef){
 }
 export function createCharts(){
  const entries=new Map();
- function show(id,option,onClick,height=300){
+ function show(id,option,onClick,height=300,hasData=true){
   const old=document.getElementById(id);if(!old)return;
   let entry=entries.get(id);
   if(!entry){const host=document.createElement('div');host.className='pm-echart';host.id='pm-chart-'+id;host.setAttribute('role','img');host.setAttribute('aria-label',old.closest('article')?.querySelector('h2')?.textContent||id);old.after(host);entry={host,old,chart:null,observer:null};entries.set(id,entry)}
-  const {host}=entry;host.style.height=height+'px';
+  const {host}=entry;if(!hasData){old.classList.remove('pm-echart-replaced');host.hidden=true;entry.chart?.clear();return}host.hidden=false;host.style.height=height+'px';
   if(!host.getClientRects().length||host.clientWidth===0)return;
   try{
    if(!entry.chart){entry.chart=echarts.init(host,null,{renderer:'canvas'});entry.observer=new ResizeObserver(()=>{if(host.clientWidth>0)entry.chart?.resize()});entry.observer.observe(host)}

@@ -1,0 +1,30 @@
+{
+  "name": "pm-fault-intelligence",
+  "version": "0.4.5",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "ajv": "8.17.1",
+    "papaparse": "5.7.1",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz",
+    "echarts": "6.1.0",
+    "tabulator-tables": "6.3.1",
+    "@duckdb/duckdb-wasm": "1.29.0",
+    "apache-arrow": "17.0.0",
+    "cytoscape": "3.30.4",
+    "minisearch": "7.1.2",
+    "dexie": "4.0.11"
+  },
+  "devDependencies": {
+    "vite": "7.3.8",
+    "vitest": "3.2.6",
+    "@playwright/test": "1.58.2"
+  }
+}

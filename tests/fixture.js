@@ -1,0 +1,4 @@
+export const row={assetSerialNumber:'ZZ123PRIVATE789',assetModel:'777E',assetMakeName:'CAT',assetName:'SECRET-TAG-X1',faultCodeKeyDescription:'Evento fictício de teste',faultCodeKeyCid:'',faultCodeKeyFmi:'',faultCodeKeyEid:'284',faultCodeKeySpn:'',isOperatorInducedFault:false,severityLevel3Count:2,severityLevel2Count:3,severityLevel1Count:7,startTime:'2026-01-01T12:00:00Z',combinedServiceMeterReadingReading:100,combinedServiceMeterReadingUnitOfMeasure:'Hours',sourceName:'ECM TESTE',faultTypeName:'Event',locationAddress:'SECRET-LOCATION-X1'};
+export const headers=Object.keys(row);
+export const csv=()=>headers.join(';')+'\n'+headers.map(k=>String(row[k]??'')).join(';');
+export const xml=()=>'<FaultCodeClusters><FaultCodeCluster>'+headers.map(k=>'<'+k+'>'+String(row[k]??'')+'</'+k+'>').join('')+'</FaultCodeCluster></FaultCodeClusters>';

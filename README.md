@@ -1,4 +1,4 @@
-# Pedro Maintenance — Fault Intelligence v0.4.1 (visual intelligence)
+# Pedro Maintenance — Fault Intelligence v0.4.2 (analytical engine)
 
 Ferramenta independente de triagem de alarmes e construção de glossário de códigos. Não é um sistema de diagnóstico homologado, nem substitui literatura OEM, avaliação de segurança ou o sistema oficial de manutenção.
 
@@ -80,7 +80,7 @@ Testes de funções puras: soma por métrica, isolamento por ativo, contagem de 
 
 Comandos: `npm install`, `npm test`, `npm run build`, `npx playwright install chromium`, `npm run test:e2e`. O painel Qualidade e metodologia indica quando os adaptadores empacotados estão ativos. Sem o bundle, mantém-se o caminho legado de contingência.
 
-Próximas etapas: MiniSearch, Cytoscape.js, DuckDB-Wasm, persistência Dexie opcional e separação progressiva do motor legado. A homologação com exportações reais deve ser local e nunca por fixtures operacionais no repositório público.
+Próximas etapas: MiniSearch, Cytoscape.js, persistência Dexie opcional e separação progressiva do motor legado. A homologação com exportações reais deve ser local e nunca por fixtures operacionais no repositório público.
 
 ## v0.4.1 — Visual Intelligence
 
@@ -89,3 +89,12 @@ Próximas etapas: MiniSearch, Cytoscape.js, DuckDB-Wasm, persistência Dexie opc
 - Os gráficos recebem somente projeções de registros normalizados; as tabelas recebem campos permitidos e exibem texto simples. Não há dados de localização, TAG original ou série completa nesses adaptadores. Sem CDN em tempo de execução.
 - Corrigida disponibilidade de todos os níveis de severidade presentes no agrupamento e religados os controles globais ao pipeline de renderização mais recente.
 - Testes de contratos dos gráficos, inicialização dos adaptadores, filtro de severidade mista e consulta Tabulator acrescentados ao CI. A sintaxe clássica foi verificada; instalação, build e testes executados em browser ainda precisam de confirmação no Actions. O lockfile ainda não foi gerado.
+
+## v0.4.2 — Analytical Engine
+
+- DuckDB-Wasm 1.29.0 e Apache Arrow 17.0.0 (dependência de suporte), com worker MVP e arquivo WebAssembly empacotados pelo Vite. Carregamento sob demanda, sem CDN em execução. Documentação: https://duckdb.org/docs/current/clients/wasm/instantiation e https://duckdb.org/docs/current/clients/wasm/data_ingestion.
+- Laboratório SQL em desktop e mobile: sete consultas fixas de agrupamento (ativo/modelo, categoria/modelo, família/código/ECM, sistema/modelo, ECM/sistema, dia UTC, severidade máxima). Consulta somente o recorte filtrado; até 250 mil linhas e 500 grupos por resultado.
+- Contrato de projeção com campos permitidos: pseudônimo, classificação de máquina/modelo, família/código/fonte/sistema, dia UTC, severidade e contadores. Não inclui série, TAG, endereço, descrição livre ou arquivo original.
+- Banco temporário em memória; sem SQL arbitrário ou persistência; extensões automáticas e acesso externo desabilitados via configuração SQL. Ao concluir, a conexão e o worker são encerrados.
+- Paridade JavaScript × DuckDB de sete totais: agrupamentos, ativos distintos, contagem informada, alto, médio, baixo e linhas com três contadores nativos. Totais nativos ausentes não são inventados. Divergências e resultados desatualizados bloqueiam exportação. O motor JavaScript continua sendo a referência dos dashboards nesta fase.
+- Testes unitários do contrato, projeção e paridade; smoke tests Playwright de inicialização real, consulta, privacidade e invalidação de resultado. As funções puras foram exercitadas separadamente; a execução do WASM, instalação de dependências, build e CI ainda requerem confirmação. Não se alega ganho de desempenho medido.

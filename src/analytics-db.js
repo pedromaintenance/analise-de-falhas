@@ -4,7 +4,7 @@ import workerURL from '@duckdb/duckdb-wasm/dist/duckdb-browser-mvp.worker.js?url
 import {Table,vectorFromArray,Utf8,Float64} from 'apache-arrow';
 import {QUERIES,SUMMARY_SQL,jsSummary,compareSummary} from './sql-contract.js';
 
-const textFields=['asset','model','machine','family','code','source','system','severity','utc_day'];
+const textFields=['asset','tag','model','machine','family','code','source','system','severity','utc_day'];
 const numberFields=['alarm_count','high_count','medium_count','low_count'];
 export function toArrow(rows){
  return new Table(Object.fromEntries([...textFields.map(k=>[k,vectorFromArray(rows.map(r=>r[k]),new Utf8())]),...numberFields.map(k=>[k,vectorFromArray(rows.map(r=>r[k]),new Float64())])]));

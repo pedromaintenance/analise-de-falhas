@@ -1,4 +1,4 @@
-# Pedro Maintenance — Fault Intelligence v0.4.2 (analytical engine)
+# Pedro Maintenance — Fault Intelligence v0.4.2.1 (customer identity)
 
 Ferramenta independente de triagem de alarmes e construção de glossário de códigos. Não é um sistema de diagnóstico homologado, nem substitui literatura OEM, avaliação de segurança ou o sistema oficial de manutenção.
 
@@ -20,7 +20,7 @@ Cada linha representa um agrupamento de alarmes (FaultCodeCluster), com três co
 | TPIEvents | EID; EC original extraído da descrição quando disponível |
 | TPIDiagnostics | CID + FMI; EC original extraído da descrição quando disponível |
 
-A chave da fila é ativo pseudonimizado + fonte + família + código completo. A chave do glossário é fabricante + modelo + fonte + família + CID/FMI/EID/SPN + descrição. A descrição original é preservada, salvo normalização do apóstrofo de proteção do marcador CSV e supressão de identificadores. Um mesmo código pode ser associado a vários modelos e fontes. A aplicabilidade é observada na amostra e não universal.
+A chave da fila é série completa do equipamento + fonte + família + código completo. A chave do glossário é fabricante + modelo + fonte + família + CID/FMI/EID/SPN + descrição. A descrição original é preservada, salvo normalização do apóstrofo de proteção do marcador CSV e supressão de identificadores. Um mesmo código pode ser associado a vários modelos e fontes. A aplicabilidade é observada na amostra e não universal.
 
 A severidade máxima do agrupamento alimenta o farol; os contadores permanecem separados. A recorrência é medida por agrupamentos na janela de recência (padrão 7 dias), não por timestamps individuais. Alta histórica só é avaliada se estiver no recorte. Nenhum farol certifica condição operacional. O indicador de indução pelo operador é classificação informada pela fonte, não atribuição de culpa.
 
@@ -32,23 +32,23 @@ Classificação de máquinas por modelo e de sistemas por termos técnicos em PT
 
 ## Privacidade
 
-A normalização usa série completa apenas em memória para distinguir ativos com prefixos iguais. Em tela e nos recortes: pseudônimo PM-### e cinco primeiros caracteres da série seguidos de ***. Não existe mapa reversível persistido. TAG e localização são descartadas. A aplicação elimina correspondências literais dos identificadores e endereços da descrição técnica; não substitui revisão humana de texto livre. Exportações de recorte ainda podem revelar composição e padrões de operação; não publicar sem autorização. A base sintética não é derivada da operação.
+Na importação local, a série completa é a chave técnica do equipamento. A TAG de cada registro é preservada e, nas visões agregadas, é exibida a TAG do registro mais recente da base. Localização não integra o modelo. TAG e série são visíveis nos painéis e exportações operacionais, portanto estes arquivos não devem ser publicados sem autorização. A aplicação descarta o endereço e suprime correspondências literais conhecidas de identificadores e localização da descrição técnica; não substitui revisão humana de texto livre. A demonstração pública é inteiramente fictícia.
 
 Sprites opcionais do [P.O.R.C.A.R.I.A.](https://github.com/pedromaintenance/porcaria-voce-quebra-eu-conserto) consultados diretamente do repositório público, desativados por padrão; nenhum dado de importação acompanha a requisição.
 
 ## Limites e validação
 
-Arquivos CSV/TSV, JSON, XML sem DTD, XLSX com leitura local ZIP/XML (navegadores com DecompressionStream deflate-raw; sem execução de fórmulas/macros). Limite inicial de 75 MB. Não suporta XLS legado, ZIP64 ou calendário Excel 1904. A exportação nativa é reconhecida por nomes de campos/cabeçalhos; formatos genéricos não são aceitos nesta revisão. A sintaxe JavaScript e testes unitários de normalização, distinção de ativos com prefixo igual, preservação dos três contadores, máscara de série e reconhecimento de cabeçalho foram verificados. A equivalência dos quatro arquivos fornecidos foi conferida fora da aplicação; falta homologação ponta a ponta do navegador com cada arquivo real. Sem integração SAP, sem atualização automática e sem autoridade operacional.
+Arquivos CSV/TSV, JSON, XML sem DTD, XLSX com leitura local ZIP/XML (navegadores com DecompressionStream deflate-raw; sem execução de fórmulas/macros). Limite inicial de 75 MB. Não suporta XLS legado, ZIP64 ou calendário Excel 1904. A exportação nativa é reconhecida por nomes de campos/cabeçalhos; formatos genéricos não são aceitos nesta revisão. A sintaxe JavaScript e testes unitários de normalização, distinção de ativos por série completa, preservação dos três contadores e reconhecimento de cabeçalho foram verificados. A equivalência dos quatro arquivos fornecidos foi conferida fora da aplicação; falta homologação ponta a ponta do navegador com cada arquivo real. Sem integração SAP, sem atualização automática e sem autoridade operacional.
 
 ## v0.3 — Investigação e análise comparativa
 
-- Dossiê por ativo pseudonimizado, com série mascarada, tipo de máquina, farol, sistemas, códigos e exportação local. Os cards de frota abrem o dossiê.
+- Dossiê por ativo, com TAG e série originais, tipo de máquina, farol, sistemas, códigos e exportação local. Os cards de frota abrem o dossiê.
 - Filtros adicionais: categoria de máquina, condição detectada e indicação de indução pelo operador (não atribui culpa).
 - Filtro de severidade nativa por presença do nível, sem descartar os demais contadores no agrupamento selecionado.
 - Rankings e Pareto alternam entre quantidade de agrupamentos e soma dos contadores; o Pareto distingue famílias de código e utiliza o denominador correspondente à métrica. Tendência e mapa de calor continuam contando agrupamentos.
 - Comparação com janela anterior de mesma duração, respeitando filtros; variação não é taxa de falha e não é exibida quando a janela anterior começa antes do primeiro registro disponível ou tem denominador zero.
 - Correlação temporal exploratória por pares de códigos distintos no mesmo ativo, com janelas de 1/5/15/60 minutos, número de ativos, pares de agrupamentos e intervalos. Limite de 150 mil comparações; resultado parcial sinalizado e sem exportação. Não implica simultaneidade real ou causa comum.
-- Melhorias de seleção de delimitador CSV, validação de contadores inteiros seguros e ocultação completa de séries com até cinco caracteres. A marca vetorial oficial é incorporada localmente.
+- Melhorias de seleção de delimitador CSV, validação de contadores inteiros seguros. A marca vetorial oficial é incorporada localmente.
 
 Testes de funções puras: soma por métrica, isolamento por ativo, contagem de pares, janela comparativa e limite de processamento. Sintaxe de todos os scripts verificada. A homologação dos quatro formatos no navegador permanece pendente. O HTML continua autossuficiente; adoção de bibliotecas externas vendorizadas e modularização serão etapas independentes, com testes de segurança e atualização do workflow.
 
@@ -74,7 +74,7 @@ Testes de funções puras: soma por métrica, isolamento por ativo, contagem de 
 - SheetJS CE 0.20.3: leitura XLSX com valores brutos, sem avaliação de fórmulas, preservando o calendário Excel 1900; limite de 250 mil linhas/256 colunas por planilha. Pacote distribuído pelo CDN oficial **na instalação**, não no navegador.
 - Ajv: validação estrutural de cada linha antes da normalização; validações semânticas existentes (datas, contadores, campos obrigatórios) continuam aplicadas. XML/JSON usam os parsers nativos.
 - Vitest: testes de parsing e validação com dados fictícios.
-- Playwright: smoke tests desktop e mobile das quatro exportações sintéticas, máscara de série, ausência de TAG/localização completas no DOM, ausência de requisições externas durante importação e navegação.
+- Playwright: smoke tests desktop e mobile das quatro exportações sintéticas, preservação de TAG e série completas, ausência de localização no DOM, ausência de requisições externas durante importação e navegação.
 - GitHub Actions: validação em pull requests e build/testes obrigatórios antes de publicar `dist/` no Pages. Não inclui arquivos operacionais.
 - Dependências diretas fixadas por versão; lockfile transitivo ainda precisa ser gerado e versionado em ambiente com npm. Não há alegação de auditoria de segurança concluída.
 
@@ -86,7 +86,7 @@ Próximas etapas: MiniSearch, Cytoscape.js, persistência Dexie opcional e separ
 
 - Apache ECharts 6.1.0, empacotado localmente: evolução diária empilhada por severidade máxima do agrupamento (zoom para séries longas), severidade em rosca, Pareto com barras e percentual acumulado sobre o recorte completo, rankings horizontais, mapa de calor por ativo/dia e gráficos de dossiê. Clique em séries para filtrar o recorte; a data continua sendo início UTC do agrupamento.
 - Tabulator 6.3.1, empacotado localmente: fila, registros, glossário, dossiê e correlações no desktop, com ordenação, filtros por coluna, paginação local de 25/50/100 e ajuste de largura. Filtros internos da tabela não alteram os indicadores gerais nem os CSVs existentes; a interface informa essa distinção. No mobile mantêm-se os cartões e tabelas nativas.
-- Os gráficos recebem somente projeções de registros normalizados; as tabelas recebem campos permitidos e exibem texto simples. Não há dados de localização, TAG original ou série completa nesses adaptadores. Sem CDN em tempo de execução.
+- Os gráficos recebem somente projeções de registros normalizados; as tabelas recebem campos permitidos e exibem texto simples. TAG e série são exibidas localmente; localização não é transmitida a esses adaptadores. Sem CDN em tempo de execução.
 - Corrigida disponibilidade de todos os níveis de severidade presentes no agrupamento e religados os controles globais ao pipeline de renderização mais recente.
 - Testes de contratos dos gráficos, inicialização dos adaptadores, filtro de severidade mista e consulta Tabulator acrescentados ao CI. A sintaxe clássica foi verificada; instalação, build e testes executados em browser ainda precisam de confirmação no Actions. O lockfile ainda não foi gerado.
 
@@ -94,7 +94,11 @@ Próximas etapas: MiniSearch, Cytoscape.js, persistência Dexie opcional e separ
 
 - DuckDB-Wasm 1.29.0 e Apache Arrow 17.0.0 (dependência de suporte), com worker MVP e arquivo WebAssembly empacotados pelo Vite. Carregamento sob demanda, sem CDN em execução. Documentação: https://duckdb.org/docs/current/clients/wasm/instantiation e https://duckdb.org/docs/current/clients/wasm/data_ingestion.
 - Laboratório SQL em desktop e mobile: sete consultas fixas de agrupamento (ativo/modelo, categoria/modelo, família/código/ECM, sistema/modelo, ECM/sistema, dia UTC, severidade máxima). Consulta somente o recorte filtrado; até 250 mil linhas e 500 grupos por resultado.
-- Contrato de projeção com campos permitidos: pseudônimo, classificação de máquina/modelo, família/código/fonte/sistema, dia UTC, severidade e contadores. Não inclui série, TAG, endereço, descrição livre ou arquivo original.
+- Contrato de projeção com campos permitidos: série como chave, TAG, classificação de máquina/modelo, família/código/fonte/sistema, dia UTC, severidade e contadores. Não inclui endereço, descrição livre ou arquivo original.
 - Banco temporário em memória; sem SQL arbitrário ou persistência; extensões automáticas e acesso externo desabilitados via configuração SQL. Ao concluir, a conexão e o worker são encerrados.
 - Paridade JavaScript × DuckDB de sete totais: agrupamentos, ativos distintos, contagem informada, alto, médio, baixo e linhas com três contadores nativos. Totais nativos ausentes não são inventados. Divergências e resultados desatualizados bloqueiam exportação. O motor JavaScript continua sendo a referência dos dashboards nesta fase.
 - Testes unitários do contrato, projeção e paridade; smoke tests Playwright de inicialização real, consulta, privacidade e invalidação de resultado. As funções puras foram exercitadas separadamente; a execução do WASM, instalação de dependências, build e CI ainda requerem confirmação. Não se alega ganho de desempenho medido.
+
+## v0.4.2.1 — Identificação operacional do cliente
+
+A anonimização se aplica apenas aos dados destinados ao desenvolvimento, demonstração e publicação pública; a base de demonstração permanece sintética. Na sessão do cliente, TAG e série completas permanecem em memória e nos recortes exportados. A série é a chave estável, não a TAG: ativos diferentes podem compartilhar TAG, e mudanças de TAG não fragmentam o histórico da série. Visões agregadas apresentam a TAG mais recente disponível na base importada; registros e CSV de registros mantêm a TAG de origem. Sem localização, persistência automática ou envio de telemetria. Sprites externos são restritos à demonstração. Glossário mantém metadados técnicos, sem colunas identificadoras de ativos. Teste de identidade com TAG duplicada e mudança de TAG executado em função pura; smoke tests de navegador atualizados, ainda pendentes de execução confirmada.

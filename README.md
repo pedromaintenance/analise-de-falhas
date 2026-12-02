@@ -1,4 +1,4 @@
-# Pedro Maintenance — Fault Intelligence v0.4.0 (foundation)
+# Pedro Maintenance — Fault Intelligence v0.4.1 (visual intelligence)
 
 Ferramenta independente de triagem de alarmes e construção de glossário de códigos. Não é um sistema de diagnóstico homologado, nem substitui literatura OEM, avaliação de segurança ou o sistema oficial de manutenção.
 
@@ -80,4 +80,12 @@ Testes de funções puras: soma por métrica, isolamento por ativo, contagem de 
 
 Comandos: `npm install`, `npm test`, `npm run build`, `npx playwright install chromium`, `npm run test:e2e`. O painel Qualidade e metodologia indica quando os adaptadores empacotados estão ativos. Sem o bundle, mantém-se o caminho legado de contingência.
 
-Próximas etapas: ECharts, Tabulator, MiniSearch, Cytoscape.js, DuckDB-Wasm, persistência Dexie opcional e separação progressiva do motor legado. A homologação com exportações reais deve ser local e nunca por fixtures operacionais no repositório público.
+Próximas etapas: MiniSearch, Cytoscape.js, DuckDB-Wasm, persistência Dexie opcional e separação progressiva do motor legado. A homologação com exportações reais deve ser local e nunca por fixtures operacionais no repositório público.
+
+## v0.4.1 — Visual Intelligence
+
+- Apache ECharts 6.1.0, empacotado localmente: evolução diária empilhada por severidade máxima do agrupamento (zoom para séries longas), severidade em rosca, Pareto com barras e percentual acumulado sobre o recorte completo, rankings horizontais, mapa de calor por ativo/dia e gráficos de dossiê. Clique em séries para filtrar o recorte; a data continua sendo início UTC do agrupamento.
+- Tabulator 6.3.1, empacotado localmente: fila, registros, glossário, dossiê e correlações no desktop, com ordenação, filtros por coluna, paginação local de 25/50/100 e ajuste de largura. Filtros internos da tabela não alteram os indicadores gerais nem os CSVs existentes; a interface informa essa distinção. No mobile mantêm-se os cartões e tabelas nativas.
+- Os gráficos recebem somente projeções de registros normalizados; as tabelas recebem campos permitidos e exibem texto simples. Não há dados de localização, TAG original ou série completa nesses adaptadores. Sem CDN em tempo de execução.
+- Corrigida disponibilidade de todos os níveis de severidade presentes no agrupamento e religados os controles globais ao pipeline de renderização mais recente.
+- Testes de contratos dos gráficos, inicialização dos adaptadores, filtro de severidade mista e consulta Tabulator acrescentados ao CI. A sintaxe clássica foi verificada; instalação, build e testes executados em browser ainda precisam de confirmação no Actions. O lockfile ainda não foi gerado.

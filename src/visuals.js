@@ -22,5 +22,6 @@ export function createVisuals(){
   }
   tables.show(s.section,s.tableRows);
  }
- return {connect,update};
+ function reset(){charts.reset();tables.reset()}
+ return {connect,update,reset};
 }

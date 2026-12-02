@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   validate:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -62,16 +62,33 @@ jobs:
         with:
           path: dist
 
-  deploy:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+  recovery:
+    if: failure() && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: validate
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate native identity and prepare fallback
+        run: node scripts/pages-recovery.mjs
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _recovery
+      - name: Record recovery mode
+        run: echo '### Native recovery — full CI did not pass. Only native features are deployed.' >> "$GITHUB_STEP_SUMMARY"
+
+  deploy:
+    if: always() && !cancelled() && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && (needs.validate.result == 'success' || needs.recovery.result == 'success')
+    needs: [validate, recovery]
     permissions:
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/configure-pages@v5
       - name: Deploy

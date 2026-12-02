@@ -1,4 +1,4 @@
-# Pedro Maintenance — Fault Intelligence v0.4.3 (knowledge and correlation engine)
+# Pedro Maintenance — Fault Intelligence v0.4.4 (local investigation history)
 
 Ferramenta independente de triagem de alarmes e construção de glossário de códigos. Não é um sistema de diagnóstico homologado, nem substitui literatura OEM, avaliação de segurança ou o sistema oficial de manutenção.
 
@@ -110,3 +110,13 @@ A anonimização se aplica apenas aos dados destinados ao desenvolvimento, demon
 - Correlação conserva a série como chave para não cruzar equipamentos e distingue códigos iguais em fontes diferentes. Não representa causalidade, probabilidade de falha ou sequência física confirmada. A tabela permanece disponível mesmo se o grafo falhar.
 - Testes das funções puras de correlação e projeção executados, incluindo isolamento por ativo, distinção de ECM e limite de processamento. Testes Vitest para busca e Playwright para integração desktop/mobile adicionados; execução completa do build e do CI permanece pendente.
 - Bibliotecas locais empacotadas no build; sem persistência automática. Próxima etapa: Dexie.js com histórico opt-in e política explícita de exclusão.
+
+## v0.4.4 — Local Investigation History
+
+- Dexie.js 4.0.11, IndexedDB local, banco dedicado `pm-fault-intelligence-investigations-v1`. Abertura somente mediante autorização explícita a cada sessão; não há gravação automática, sincronização ou login. O fechamento não apaga casos já gravados. Não há criptografia própria nem isolamento de contas no mesmo perfil/origem do navegador.
+- A partir do Dossiê, capturar a série e TAG originais, modelo, período, filtros, contadores e até 50 grupos de evidência (fonte, código, sistema, prioridade, contagem de agrupamentos e primeiro/último início UTC). O limite e o total de grupos são exibidos. Não armazena o arquivo importado, localização ou todas as linhas de telemetria.
+- Caderno técnico com título, hipótese, observações, próxima ação, referência/nota SAP opcional e status manual. Estados: Aberta, Em investigação, Aguardando evidência, Encaminhada, Concluída. Não altera os faróis nem significa liberação operacional ou lançamento no SAP.
+- Reabrir casos após recarregar o aplicativo, pesquisar TAG/série/título/referência, filtrar por status, revisar os campos editáveis sem substituir a evidência capturada, exportar JSON, excluir individualmente ou excluir todos mediante confirmação. Máximo de 500 casos; transações verificam a revisão antes de modificar/excluir. Não há restauração automática via JSON nem log completo de versões anteriores.
+- A demonstração continua sintética e é identificada nos casos. O cliente mantém TAG e série reais na sessão e nos casos que autorizar salvar. O texto livre é de responsabilidade do usuário; não inserir dados desnecessários. O armazenamento é dependente do navegador, perfil e origem e pode ser perdido por limpeza de dados ou políticas de retenção.
+- Contratos puros de captura, exclusão de campos não permitidos, limites e revisão exercitados; testes Vitest e Playwright de autorização, persistência, reabertura, edição e exclusão adicionados. A execução real do IndexedDB e o build/CI completo ainda precisam de confirmação. Todas as 12 bibliotecas planejadas estão agora presentes no código da branch; não equivale a homologação.
+- Próxima etapa: v0.4.5, consolidação: confirmar versões, gerar lockfile, executar instalação/build/testes desktop e mobile, corrigir regressões e só então promover ao main/Pages. A integração FMEA e diagnóstico diferencial vêm depois da homologação.

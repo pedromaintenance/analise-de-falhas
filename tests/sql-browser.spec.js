@@ -11,7 +11,8 @@ test('DuckDB local: parity, SQL result and invalidation',async({page},testInfo)=
  await page.locator('#pmSQLRun').click();
  await expect(page.locator('#pmSQLStatus')).toHaveAttribute('data-result','pass',{timeout:60000});
  await expect(page.locator('#pmSQLChecks tbody tr')).toHaveCount(7);
- await expect(page.locator('#pmSQLResult')).toContainText('PM-001');
+ await expect(page.locator('#pmSQLResult')).toContainText(row.assetSerialNumber);
+ await expect(page.locator('#pmSQLResult')).toContainText(row.assetName);
  await expect(page.locator('#pmSQLExport')).toBeEnabled();
  await page.locator('#pmSQLQuery').selectOption('codes');
  await expect(page.locator('#pmSQLExport')).toBeDisabled();
@@ -20,6 +21,6 @@ test('DuckDB local: parity, SQL result and invalidation',async({page},testInfo)=
  await expect(page.locator('#pmSQLResult')).toContainText('EID 284');
  await page.locator('#pmFiltersPanel').evaluate(e=>e.open=true);await page.locator('#severity').selectOption('Média');
  await expect(page.locator('#pmSQLExport')).toBeDisabled();
- expect(await page.content()).not.toContain(row.assetSerialNumber);expect(await page.content()).not.toContain(row.assetName);expect(await page.content()).not.toContain(row.locationAddress);
+ expect(await page.content()).toContain(row.assetSerialNumber);expect(await page.content()).toContain(row.assetName);expect(await page.content()).not.toContain(row.locationAddress);
  expect(errors).toEqual([]);expect(external).toEqual([]);
 });

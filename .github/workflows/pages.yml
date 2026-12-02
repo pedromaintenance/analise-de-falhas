@@ -38,6 +38,8 @@ jobs:
           if-no-files-found: error
       - name: Unit tests
         run: npm test
+      - name: Fetch verified game illustrations
+        run: node scripts/sync-equipment.mjs public
       - name: Build static application
         run: npm run build
       - name: Install browser for tests
@@ -72,7 +74,9 @@ jobs:
         with:
           node-version: '22'
       - name: Validate native identity and prepare fallback
-        run: node scripts/pages-recovery.mjs
+        run: |
+          node scripts/pages-recovery.mjs
+          node scripts/sync-equipment.mjs _recovery
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _recovery

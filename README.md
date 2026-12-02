@@ -130,3 +130,7 @@ A anonimização se aplica apenas aos dados destinados ao desenvolvimento, demon
 ## v0.4.6 — Identidade operacional
 
 A TAG e a série originais permanecem visíveis na importação; somente o endereço conhecido é suprimido da descrição operacional. O glossário separadamente omite identificadores literais. A TAG exibida nas agregações é a última TAG não vazia disponível na base; não se inventa nome para ativos sem TAG na origem. A faixa de status distingue demonstração, importação e versão. Teste isolado de ingestão com cabeçalhos em português e dados fictícios confirmou TAG, série e ausência do endereço. Teste de navegador atualizado; publicação e CI ainda dependem do GitHub Actions.
+
+## v0.4.7 — Ilustrações locais da frota
+
+Oito sprites originais do P.O.R.C.A.R.I.A. são copiados em build e recuperação a partir de commit fixado, com verificação do hash Git de cada arquivo. São servidos pelo próprio Pages, habilitados por padrão na demonstração e na base importada. Mapeamento explícito por família/modelo; modelos sem arte correspondente mantêm ícone, sem confundir perfuratrizes ou escavadeiras diferentes. Dossiê e frota exibem referência visual. Corrigido atributo de prontidão SQL utilizado nos testes Playwright. Nenhum identificador de ativo participa da URL da imagem.

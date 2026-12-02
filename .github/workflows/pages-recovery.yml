@@ -15,7 +15,7 @@ concurrency:
 jobs:
   recovery:
     if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -25,7 +25,9 @@ jobs:
         with:
           node-version: '22'
       - name: Validate native identity and prepare recovery HTML
-        run: node scripts/pages-recovery.mjs
+        run: |
+          node scripts/pages-recovery.mjs
+          node scripts/sync-equipment.mjs _recovery
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -1,0 +1,15 @@
+{
+  "source": "pedromaintenance/porcaria-voce-quebra-eu-conserto",
+  "commit": "2df96609cc1d6ba595c34a1ce943b90a8dcf5cd6",
+  "directory": "phaser-play/assets/equipment",
+  "files": {
+    "cat777e_v3.webp": "5edb793900159cd0b2a76a07dccd5800aa52cd67",
+    "cat6030.png": "1745a3bc119dcdd4bd449d9f59f77af5237f128b",
+    "cat395.png": "145f7db655d7e1c38823ff4cb17586bf0d93bf93",
+    "cat966-loader-v0819.webp": "f12c1d2d26df90696c275fa33ed68f439adc7b0d",
+    "cat16-grader-v0819.webp": "f815604033b4549a68d232c7893c52274d992ae7",
+    "catd9-dozer-v0819.webp": "0b61f6192d47ef3e888597af980ce93946b66790",
+    "sandvik_dr410i_v2.webp": "1e631b86f101f5d8204a4e2e8699806f97b69545",
+    "sandvik_di650i_v0828.webp": "0621cfd60285907bfa4af19d62eeee942b40447d"
+  }
+}

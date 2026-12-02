@@ -12,3 +12,7 @@ import {createKnowledgeIndex} from './knowledge-search.js';
 import {correlate} from './correlation-contract.js';
 import {mountGraph} from './correlation-graph.js';
 if(typeof window.pmInstallKnowledge==='function')window.pmInstallKnowledge({index:createKnowledgeIndex(),correlate,mountGraph});
+
+import {mountHistory} from './history-ui.js';
+import {makeSnapshot} from './history-contract.js';
+if(typeof window.pmInstallHistory==='function')window.pmInstallHistory({mountHistory,makeSnapshot});

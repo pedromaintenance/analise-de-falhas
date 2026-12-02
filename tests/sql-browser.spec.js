@@ -1,0 +1,25 @@
+import {test,expect} from '@playwright/test';
+import {row} from './fixture.js';
+test('DuckDB local: parity, SQL result and invalidation',async({page},testInfo)=>{
+ test.setTimeout(90000);
+ const external=[],errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(/^https?:/.test(r.url())&&!r.url().startsWith('http://127.0.0.1:4173/'))external.push(r.url())});
+ await page.goto('/');await expect(page.locator('body')).toHaveAttribute('data-pm-sql','ready');
+ await page.locator('#file').setInputFiles({name:'synthetic.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify([row]))});
+ await expect(page.locator('#source')).toContainText('1 agrupamentos válidos');
+ if(testInfo.project.name==='mobile'){await page.locator('[data-mobile-tab="more"]').click();await page.locator('[data-mobile-tab="sql"]').click()}else await page.locator('#nav [data-tab="sql"]').click();
+ await expect(page.locator('#sql')).toBeVisible();
+ await page.locator('#pmSQLRun').click();
+ await expect(page.locator('#pmSQLStatus')).toHaveAttribute('data-result','pass',{timeout:60000});
+ await expect(page.locator('#pmSQLChecks tbody tr')).toHaveCount(7);
+ await expect(page.locator('#pmSQLResult')).toContainText('PM-001');
+ await expect(page.locator('#pmSQLExport')).toBeEnabled();
+ await page.locator('#pmSQLQuery').selectOption('codes');
+ await expect(page.locator('#pmSQLExport')).toBeDisabled();
+ await page.locator('#pmSQLRun').click();
+ await expect(page.locator('#pmSQLStatus')).toHaveAttribute('data-result','pass',{timeout:60000});
+ await expect(page.locator('#pmSQLResult')).toContainText('EID 284');
+ await page.locator('#pmFiltersPanel').evaluate(e=>e.open=true);await page.locator('#severity').selectOption('Média');
+ await expect(page.locator('#pmSQLExport')).toBeDisabled();
+ expect(await page.content()).not.toContain(row.assetSerialNumber);expect(await page.content()).not.toContain(row.assetName);expect(await page.content()).not.toContain(row.locationAddress);
+ expect(errors).toEqual([]);expect(external).toEqual([]);
+});

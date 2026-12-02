@@ -6,7 +6,7 @@ test('quatro formatos, anonimização e navegação',async({page},testInfo)=>{
  const errors=[],external=[];page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(/^https?:/.test(r.url())&&!r.url().startsWith('http://127.0.0.1:4173/'))external.push(r.url());});
  await page.goto('/');await expect(page.locator('body')).toHaveAttribute('data-pm-libraries','ready');
  for(const [ext,buffer] of files()){
-  await page.locator('#file').setInputFiles({name:'synthetic.'+ext,mimeType:'application/octet-stream',buffer});await expect(page.locator('#source')).toContainText('1 agrupamentos válidos');
+  await page.locator('#file').setInputFiles({name:'synthetic.'+ext,mimeType:'application/octet-stream',buffer});await expect(page.locator('#file')).toHaveValue('');await expect(page.locator('#source')).toContainText('1 agrupamentos válidos');
   await expect(page.locator('#kpis')).toContainText('Contador alto');
   expect(await page.content()).not.toContain(row.assetSerialNumber);expect(await page.content()).not.toContain(row.assetName);expect(await page.content()).not.toContain(row.locationAddress);
   await expect(page.locator('#rows')).toContainText('ZZ123***');

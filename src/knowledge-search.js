@@ -1,7 +1,6 @@
 import MiniSearch from 'minisearch';
 const normalize=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 const fields=['make','model','machine','type','code','cid','fmi','eid','spn','ec','desc','ecm','system','condition'];
-const codeFields=new Set(['code','cid','fmi','eid','spn','ec','type','model','ecm']);
 const tokenize=s=>normalize(s).match(/[a-z0-9]+(?:[.-][a-z0-9]+)*/g)||[];
 export function createKnowledgeIndex(){
  let source=null,docs=[],index=null;
@@ -17,7 +16,8 @@ export function createKnowledgeIndex(){
   const numeric=terms.filter(t=>/\d/.test(t));
   const strictCodes=/\b(cid|fmi|eid|spn|ec)\b/.test(query)||numeric.length>0;
   const exactTerms=new Set(numeric);
-  const results=index.search(query,{combineWith:'AND',boost:{code:6,cid:5,fmi:4,eid:5,spn:5,ec:4,model:3,system:2,desc:2,ecm:2},prefix:term=>!strictCodes&&term.length>=3,fuzzy:term=>!strictCodes&&term.length>=5?0.2:false,filter:r=>{const d=docs[r.id];if(!allowed(d))return false;return [...exactTerms].every(t=>fields.some(k=>tokenize(d[k]).includes(t))) }});
+  const explicit=[...query.matchAll(/\b(cid|fmi|eid|spn|ec)\s*[:#-]?\s*(\d+)\b/g)].map(m=>[m[1],m[2]]);
+  const results=index.search(query,{combineWith:'AND',boost:{code:6,cid:5,fmi:4,eid:5,spn:5,ec:4,model:3,system:2,desc:2,ecm:2},prefix:term=>!strictCodes&&term.length>=3,fuzzy:term=>!strictCodes&&term.length>=5?0.2:false,filter:r=>{const d=docs[r.id];if(!allowed(d)||!explicit.every(([field,value])=>normalize(d[field])===value))return false;return [...exactTerms].every(t=>fields.some(k=>tokenize(d[k]).includes(t))) }});
   return results.map(r=>rows[r.id]);
  }
  function reset(){source=null;docs=[];index=null}

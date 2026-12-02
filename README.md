@@ -1,4 +1,4 @@
-# Pedro Maintenance — Fault Intelligence v0.3
+# Pedro Maintenance — Fault Intelligence v0.3.1
 
 Ferramenta independente de triagem de alarmes e construção de glossário de códigos. Não é um sistema de diagnóstico homologado, nem substitui literatura OEM, avaliação de segurança ou o sistema oficial de manutenção.
 
@@ -51,3 +51,10 @@ Arquivos CSV/TSV, JSON, XML sem DTD, XLSX com leitura local ZIP/XML (navegadores
 - Melhorias de seleção de delimitador CSV, validação de contadores inteiros seguros e ocultação completa de séries com até cinco caracteres. A marca vetorial oficial é incorporada localmente.
 
 Testes de funções puras: soma por métrica, isolamento por ativo, contagem de pares, janela comparativa e limite de processamento. Sintaxe de todos os scripts verificada. A homologação dos quatro formatos no navegador permanece pendente. O HTML continua autossuficiente; adoção de bibliotecas externas vendorizadas e modularização serão etapas independentes, com testes de segurança e atualização do workflow.
+
+## v0.3.1 — Interface mobile
+
+- Até 760 px: navegação inferior fixa com Painel, Frota, Fila, Dossiê e menu Mais (Registros, Glossário, Correlações, Método); cabeçalho oficial compacto, áreas de toque, suporte a safe areas e filtros/importação recolhíveis.
+- Indicadores em duas colunas, gráficos com rótulos acima das barras, cartões de frota responsivos, tabelas em cartões rotulados com alternância para tabela horizontal.
+- Fila, registros e glossário paginados: 20 por página no celular, 100 no desktop; controles adicionais após as listas no celular. A exportação integral dos recortes permanece disponível.
+- Dados, cálculos e processamento local mantidos. Sintaxe JavaScript e unicidade dos IDs estáticos verificadas; testes visuais e de navegação em dispositivos reais pendentes.

@@ -134,3 +134,7 @@ A TAG e a série originais permanecem visíveis na importação; somente o ender
 ## v0.4.7 — Ilustrações locais da frota
 
 Oito sprites originais do P.O.R.C.A.R.I.A. são copiados em build e recuperação a partir de commit fixado, com verificação do hash Git de cada arquivo. São servidos pelo próprio Pages, habilitados por padrão na demonstração e na base importada. Mapeamento explícito por família/modelo; modelos sem arte correspondente mantêm ícone, sem confundir perfuratrizes ou escavadeiras diferentes. Dossiê e frota exibem referência visual. Corrigido atributo de prontidão SQL utilizado nos testes Playwright. Nenhum identificador de ativo participa da URL da imagem.
+
+## v0.4.8 — Auditoria de assets
+
+Página independente `/assets-audit/`, gerada nas duas rotas do Pages com o mesmo mapeamento de sprites do aplicativo. Catálogo inicial de 27 modelos de referência (não representa inventário nem quantidades de uma frota), filtros por categoria e situação, verificação de carregamento real, inventário com hash Git, exportação CSV da auditoria e das pendências (inclusive variantes com referência de família). O botão Auditar modelos da base envia somente nomes distintos de modelos em memória por postMessage restrito à mesma origem. Sem TAG, série, localização ou contadores. Corrigido também o acesso a machineType na inicialização e à célula de validação SQL. Testes de navegador ainda a confirmar.

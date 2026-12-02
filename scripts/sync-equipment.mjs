@@ -2,6 +2,7 @@ import {readFileSync,mkdirSync,writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {join} from 'node:path';
+import {buildAudit} from './build-asset-audit.mjs';
 const m=JSON.parse(readFileSync(new URL('./equipment-manifest.json',import.meta.url),'utf8'));
 const dir=join(process.argv[2]||'public','equipment');mkdirSync(dir,{recursive:true});
 for(const [name,sha] of Object.entries(m.files)){
@@ -11,3 +12,5 @@ for(const [name,sha] of Object.entries(m.files)){
  if(actual!==sha)throw Error('Asset integrity mismatch: '+name);
  writeFileSync(join(dir,name),data);console.log('Verified '+name+' ('+data.length+' bytes)');
 }
+
+buildAudit(process.argv[2]||'public');

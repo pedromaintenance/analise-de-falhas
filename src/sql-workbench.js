@@ -23,7 +23,7 @@ export function mountSQL(root,bridge){
    const checks=result.checks.map(c=>({metric:SQL_LABELS[c.key]||c.key,js:c.js,sql:c.sql,status:c.equal?'OK':'DIVERGÊNCIA'}));
    table($('pmSQLChecks'),['metric','js','sql','status'],checks);
    for(const [i,label] of ['Métrica','JavaScript','DuckDB','Conferência'].entries())$('pmSQLChecks').tHead.rows[0].cells[i].textContent=label;
-   for(const [i,c] of checks.entries())$('pmSQLChecks').tBodies[0].rows[i].lastCell.className=c.status==='OK'?'green':'red';
+   for(const [i,c] of checks.entries())$('pmSQLChecks').tBodies[0].rows[i].cells[3].className=c.status==='OK'?'green':'red';
    table($('pmSQLResult'),result.columns,result.rows);
    const pass=result.checks.every(c=>c.equal);
    $('pmSQLStatus').textContent=(pass?'Conferência aprovada · ':'Divergência detectada · ')+rows.length.toLocaleString('pt-BR')+' agrupamentos · '+result.rows.length+' grupos retornados. '+(result.summary.native_clusters===0?'Base sem contadores nativos separados. ':'')+'Motor liberado da memória após a consulta.';

@@ -15,8 +15,8 @@ test('quatro formatos, identificação local e navegação',async({page},testInf
  await expect(page.locator('#pmDossierSummary')).toContainText(row.assetName);
  await expect(page.locator('#pmDossierSummary')).toContainText(row.assetSerialNumber);
  const other={...row,assetSerialNumber:'ZZ123SECOND999'},renamed={...row,assetName:'RENAMED-TAG-X1',startTime:'2026-01-02T12:00:00Z'};
- await page.locator('#file').setInputFiles({name:'identities.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify([row,other,renamed]))});
- await expect(page.locator('#source')).toContainText('3 agrupamentos válidos');
+ await page.locator('#file').setInputFiles({name:'identities.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify([row,other,renamed,{...renamed,assetName:'',startTime:'2026-01-03T12:00:00Z'}]))});
+ await expect(page.locator('#source')).toContainText('4 agrupamentos válidos');await expect(page.locator('#source')).toContainText('TAGs e séries originais (sem máscara)');
  await expect(page.locator('#asset option')).toHaveCount(3);
  await expect(page.locator('#asset option[value="'+row.assetSerialNumber+'"]')).toContainText('RENAMED-TAG-X1');
  await expect(page.locator('#asset option[value="'+other.assetSerialNumber+'"]')).toContainText(row.assetName);

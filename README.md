@@ -1,4 +1,4 @@
-# Pedro Maintenance — Fault Intelligence v0.2
+# Pedro Maintenance — Fault Intelligence v0.3
 
 Ferramenta independente de triagem de alarmes e construção de glossário de códigos. Não é um sistema de diagnóstico homologado, nem substitui literatura OEM, avaliação de segurança ou o sistema oficial de manutenção.
 
@@ -39,3 +39,15 @@ Sprites opcionais do [P.O.R.C.A.R.I.A.](https://github.com/pedromaintenance/porc
 ## Limites e validação
 
 Arquivos CSV/TSV, JSON, XML sem DTD, XLSX com leitura local ZIP/XML (navegadores com DecompressionStream deflate-raw; sem execução de fórmulas/macros). Limite inicial de 75 MB. Não suporta XLS legado, ZIP64 ou calendário Excel 1904. A exportação nativa é reconhecida por nomes de campos/cabeçalhos; formatos genéricos não são aceitos nesta revisão. A sintaxe JavaScript e testes unitários de normalização, distinção de ativos com prefixo igual, preservação dos três contadores, máscara de série e reconhecimento de cabeçalho foram verificados. A equivalência dos quatro arquivos fornecidos foi conferida fora da aplicação; falta homologação ponta a ponta do navegador com cada arquivo real. Sem integração SAP, sem atualização automática e sem autoridade operacional.
+
+## v0.3 — Investigação e análise comparativa
+
+- Dossiê por ativo pseudonimizado, com série mascarada, tipo de máquina, farol, sistemas, códigos e exportação local. Os cards de frota abrem o dossiê.
+- Filtros adicionais: categoria de máquina, condição detectada e indicação de indução pelo operador (não atribui culpa).
+- Filtro de severidade nativa por presença do nível, sem descartar os demais contadores no agrupamento selecionado.
+- Rankings e Pareto alternam entre quantidade de agrupamentos e soma dos contadores; o Pareto distingue famílias de código e utiliza o denominador correspondente à métrica. Tendência e mapa de calor continuam contando agrupamentos.
+- Comparação com janela anterior de mesma duração, respeitando filtros; variação não é taxa de falha e não é exibida quando a janela anterior começa antes do primeiro registro disponível ou tem denominador zero.
+- Correlação temporal exploratória por pares de códigos distintos no mesmo ativo, com janelas de 1/5/15/60 minutos, número de ativos, pares de agrupamentos e intervalos. Limite de 150 mil comparações; resultado parcial sinalizado e sem exportação. Não implica simultaneidade real ou causa comum.
+- Melhorias de seleção de delimitador CSV, validação de contadores inteiros seguros e ocultação completa de séries com até cinco caracteres. A marca vetorial oficial é incorporada localmente.
+
+Testes de funções puras: soma por métrica, isolamento por ativo, contagem de pares, janela comparativa e limite de processamento. Sintaxe de todos os scripts verificada. A homologação dos quatro formatos no navegador permanece pendente. O HTML continua autossuficiente; adoção de bibliotecas externas vendorizadas e modularização serão etapas independentes, com testes de segurança e atualização do workflow.

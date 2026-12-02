@@ -48,5 +48,6 @@ export function createCharts(){
    old.classList.add('pm-echart-replaced');host.dataset.ready='true';
   }catch(e){old.classList.remove('pm-echart-replaced');host.hidden=true;entry.observer?.disconnect();entry.chart?.dispose();entries.delete(id);host.remove();console.warn('Falha gráfica; modo nativo preservado.',e.message)}
  }
- return {show};
+ function reset(){for(const e of entries.values()){e.observer?.disconnect();e.chart?.dispose();e.old.classList.remove('pm-echart-replaced');e.host.remove()}entries.clear()}
+ return {show,reset};
 }

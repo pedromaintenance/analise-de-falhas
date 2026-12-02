@@ -7,3 +7,8 @@ if(typeof window.pmInstallVisuals==='function')window.pmInstallVisuals(createVis
 
 import {mountSQL} from './sql-workbench.js';
 if(typeof window.pmInstallSQL==='function')window.pmInstallSQL(mountSQL);
+
+import {createKnowledgeIndex} from './knowledge-search.js';
+import {correlate} from './correlation-contract.js';
+import {mountGraph} from './correlation-graph.js';
+if(typeof window.pmInstallKnowledge==='function')window.pmInstallKnowledge({index:createKnowledgeIndex(),correlate,mountGraph});

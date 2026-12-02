@@ -1,10 +1,10 @@
-# Pedro Maintenance — Fault Intelligence v0.3.2
+# Pedro Maintenance — Fault Intelligence v0.4.0 (foundation)
 
 Ferramenta independente de triagem de alarmes e construção de glossário de códigos. Não é um sistema de diagnóstico homologado, nem substitui literatura OEM, avaliação de segurança ou o sistema oficial de manutenção.
 
 ## Executar
 
-Abra `index.html` em navegador moderno ou hospede como site estático. A demonstração inicial contém apenas dados sintéticos. A importação nativa reconhece CSV, XLSX, JSON e XML do VisionLink. Os arquivos são lidos localmente; não há upload nem persistência automática. A versão pública não contém registros operacionais.
+Para a versão compilada: `npm install`, `npm run dev` (desenvolvimento), `npm run build` e `npm run preview` (produção local). O Pages publica `dist/`. O HTML original ainda contém os adaptadores de contingência. A demonstração inicial contém apenas dados sintéticos. A importação nativa reconhece CSV, XLSX, JSON e XML do VisionLink. Os arquivos são lidos localmente; não há upload nem persistência automática. A versão pública não contém registros operacionais.
 
 Selecione o fuso correto para datas sem offset (XLSX). JSON, XML e CSV com offset usam o próprio offset. Escolha todo o período para explorar a base completa; o filtro inicial é de sete dias.
 
@@ -66,3 +66,18 @@ Testes de funções puras: soma por métrica, isolamento por ativo, contagem de 
 - Visão geral com indicadores compactos, distribuição de gráficos em 12 colunas, gráfico de evolução prioritário, expansão por painel e melhor aproveitamento de monitores largos.
 - Frota com quatro totais por prioridade de triagem; tabelas com cabeçalho fixo, linhas alternadas, rolagem própria e paginação existente.
 - O layout de até 760 px mantém navegação inferior, cartões e filtros recolhíveis. Não há alteração nas regras analíticas, persistência ou envio de dados. Verificados sintaxe dos scripts, seções e IDs estáticos; renderização e interação ponta a ponta em navegadores ainda não homologadas.
+
+## v0.4.0 — Fundação modular e ingestão
+
+- Vite: build com base relativa para GitHub Pages; o código legado permanece em scripts clássicos nesta transição.
+- Papa Parse: leitura CSV/TSV com delimitador detectado ou declarado, sem conversão automática de códigos para números.
+- SheetJS CE 0.20.3: leitura XLSX com valores brutos, sem avaliação de fórmulas, preservando o calendário Excel 1900; limite de 250 mil linhas/256 colunas por planilha. Pacote distribuído pelo CDN oficial **na instalação**, não no navegador.
+- Ajv: validação estrutural de cada linha antes da normalização; validações semânticas existentes (datas, contadores, campos obrigatórios) continuam aplicadas. XML/JSON usam os parsers nativos.
+- Vitest: testes de parsing e validação com dados fictícios.
+- Playwright: smoke tests desktop e mobile das quatro exportações sintéticas, máscara de série, ausência de TAG/localização completas no DOM, ausência de requisições externas durante importação e navegação.
+- GitHub Actions: validação em pull requests e build/testes obrigatórios antes de publicar `dist/` no Pages. Não inclui arquivos operacionais.
+- Dependências diretas fixadas por versão; lockfile transitivo ainda precisa ser gerado e versionado em ambiente com npm. Não há alegação de auditoria de segurança concluída.
+
+Comandos: `npm install`, `npm test`, `npm run build`, `npx playwright install chromium`, `npm run test:e2e`. O painel Qualidade e metodologia indica quando os adaptadores empacotados estão ativos. Sem o bundle, mantém-se o caminho legado de contingência.
+
+Próximas etapas: ECharts, Tabulator, MiniSearch, Cytoscape.js, DuckDB-Wasm, persistência Dexie opcional e separação progressiva do motor legado. A homologação com exportações reais deve ser local e nunca por fixtures operacionais no repositório público.

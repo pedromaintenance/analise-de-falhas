@@ -142,3 +142,7 @@ Página independente `/assets-audit/`, gerada nas duas rotas do Pages com o mesm
 ## v0.4.9 — Comparativo de falhas
 
 Nova seção Monitoramento > Comparativo de falhas. Presets de presença por equipamento, agrupamentos empilhados por descrição e equipamentos por falha. Eixos e séries configuráveis (TAG/série, modelo, sistema, descrição, código qualificado, família, ECM, severidade máxima, condição, dia UTC), seleção múltipla de séries, medidas de presença, agrupamentos e contadores totais/por nível, colunas agrupadas/empilhadas e matriz. Respeita filtros globais; chave de ativo por série, TAG visual e série em caso de ambiguidade. Limites gráficos explícitos; CSV longo inclui todas as células observadas selecionadas, inclusive fora dos limites do gráfico. SVG inclui legenda. Ausência de registro não implica ausência física de falha. SVG nativo funciona também na recuperação. Testes de contrato e navegador adicionados.
+
+## v0.4.10 — Comparativo legível
+
+Séries positivas selecionadas antes de classificar categorias pelo valor realmente exibido; eixos e legendas vazios ocultados, CSV integral preservado. Ordenação nominal reorganiza os maiores. Visual automático responsivo, barras horizontais com rótulos multilinha, colunas sem inclinação, mapa de calor esparso e ranking de ativos distintos por falha. Ativos distintos por célula não são aditivos entre falhas. Testes de regressão adicionados.

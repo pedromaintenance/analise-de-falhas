@@ -9,7 +9,7 @@ test('comparativo por TAG e descrição',async({page},testInfo)=>{
  await expect(page.locator('#matrix')).toBeVisible();await expect(page.locator('#cmpChart svg')).toBeVisible();
  await page.locator('#cmpPresence').click();await expect(page.locator('#cmpMetric')).toHaveValue('presence');await expect(page.locator('#cmpChart .cmp-bar')).toHaveCount(2);
  await page.locator('#cmpStyle').selectOption('table');await expect(page.locator('#cmpTable')).toBeVisible();await expect(page.locator('#cmpTable tbody tr').first()).toContainText('TEST-TAG-A');
- await page.locator('#cmpStack').click();await expect(page.locator('#cmpKpis')).toContainText('Agrupamentos elegíveis');
+ await page.locator('#cmpFault').click();await expect(page.locator('#cmpMetric')).toHaveValue('assets');await expect(page.locator('#cmpSeries')).toHaveValue('all');await expect(page.locator('#cmpChart .cmp-bar')).toHaveCount(2);await page.locator('#cmpStack').click();await expect(page.locator('#cmpKpis')).toContainText('Agrupamentos elegíveis');
  await page.locator('#cmpPicker summary').click();await page.locator('#cmpNone').click();await expect(page.locator('#cmpChart')).toContainText('Sem dados');
  await page.locator('#cmpOptions label').filter({hasText:'Falha A'}).locator('input').check();await expect(page.locator('#cmpChart .cmp-bar')).toHaveCount(1);expect(errors).toEqual([]);
 });

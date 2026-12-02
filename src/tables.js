@@ -38,5 +38,6 @@ export function createTables(){
    if(e.built){e.box.hidden=false;e.section.classList.add('pm-modern-table-ready');e.table.replaceData(rows).then(()=>e.table.redraw(true)).catch(()=>hide(key))}
   }
  }
- return {show,hide};
+ function reset(){for(const e of entries.values()){e.section.classList.remove('pm-modern-table-ready');try{e.table?.destroy()}catch{}e.box.remove()}entries.clear()}
+ return {show,hide,reset};
 }

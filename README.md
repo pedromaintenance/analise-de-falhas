@@ -1,4 +1,4 @@
-# Pedro Maintenance — Fault Intelligence v0.4.2.1 (customer identity)
+# Pedro Maintenance — Fault Intelligence v0.4.3 (knowledge and correlation engine)
 
 Ferramenta independente de triagem de alarmes e construção de glossário de códigos. Não é um sistema de diagnóstico homologado, nem substitui literatura OEM, avaliação de segurança ou o sistema oficial de manutenção.
 
@@ -102,3 +102,11 @@ Próximas etapas: MiniSearch, Cytoscape.js, persistência Dexie opcional e separ
 ## v0.4.2.1 — Identificação operacional do cliente
 
 A anonimização se aplica apenas aos dados destinados ao desenvolvimento, demonstração e publicação pública; a base de demonstração permanece sintética. Na sessão do cliente, TAG e série completas permanecem em memória e nos recortes exportados. A série é a chave estável, não a TAG: ativos diferentes podem compartilhar TAG, e mudanças de TAG não fragmentam o histórico da série. Visões agregadas apresentam a TAG mais recente disponível na base importada; registros e CSV de registros mantêm a TAG de origem. Sem localização, persistência automática ou envio de telemetria. Sprites externos são restritos à demonstração. Glossário mantém metadados técnicos, sem colunas identificadoras de ativos. Teste de identidade com TAG duplicada e mudança de TAG executado em função pura; smoke tests de navegador atualizados, ainda pendentes de execução confirmada.
+
+## v0.4.3 — Knowledge & Correlation Engine
+
+- MiniSearch 7.1.2: índice de metadados técnicos do glossário em memória, reconstruído na troca de base. Pesquisa inteligente com normalização de acentos, relevância por campo, todos os termos e aproximação textual. Consultas com números desabilitam aproximação; CID/FMI/EID/SPN/EC explícitos são conferidos nos respectivos campos. Modo expressão exata e filtros de aplicabilidade preservados. Sem indexar TAG, série ou localização como campos do glossário.
+- Cytoscape.js 3.30.4: rede não direcionada de associações temporais entre códigos qualificados por modelo, ECM e família. Ligações dimensionadas por pares observados, nós dimensionados pelo grau na rede exibida (não criticidade). Zoom, arraste, enquadramento, seleção de nó/ligação e destaque da vizinhança. Limites de 20/40/70/100 ligações, ordenação por ativos distintos ou pares. Resultados parciais sinalizados.
+- Correlação conserva a série como chave para não cruzar equipamentos e distingue códigos iguais em fontes diferentes. Não representa causalidade, probabilidade de falha ou sequência física confirmada. A tabela permanece disponível mesmo se o grafo falhar.
+- Testes das funções puras de correlação e projeção executados, incluindo isolamento por ativo, distinção de ECM e limite de processamento. Testes Vitest para busca e Playwright para integração desktop/mobile adicionados; execução completa do build e do CI permanece pendente.
+- Bibliotecas locais empacotadas no build; sem persistência automática. Próxima etapa: Dexie.js com histórico opt-in e política explícita de exclusão.

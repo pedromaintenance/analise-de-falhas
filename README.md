@@ -1,4 +1,4 @@
-# Pedro Maintenance — Fault Intelligence v0.4.5 (public beta)
+# Pedro Maintenance — Fault Intelligence v0.4.6 (identity hotfix)
 
 Ferramenta independente de triagem de alarmes e construção de glossário de códigos. Não é um sistema de diagnóstico homologado, nem substitui literatura OEM, avaliação de segurança ou o sistema oficial de manutenção.
 
@@ -126,3 +126,7 @@ A anonimização se aplica apenas aos dados destinados ao desenvolvimento, demon
 - Revisão de sintaxe conjunta dos seis scripts clássicos, validação da soma dos contadores e preservação dos campos técnicos de fabricante, modelo, família e fonte; TAG e série originais permanecem locais. A localização não integra o modelo.
 - Vite atualizado para 7.3.8. CI utiliza npm ci quando há lockfile versionado; na primeira instalação gera e retém o lockfile como artefato para revisão. Testes unitários, build e testes Playwright permanecem obrigatórios para publicar no Pages. Relatórios de navegador são retidos para diagnóstico.
 - Beta pública solicitada para avaliação; a integração de código não equivale à homologação. A execução real do CI e a ingestão dos quatro arquivos reais precisam ser confirmadas. Não publicar arquivos reais ou casos locais no repositório.
+
+## v0.4.6 — Identidade operacional
+
+A TAG e a série originais permanecem visíveis na importação; somente o endereço conhecido é suprimido da descrição operacional. O glossário separadamente omite identificadores literais. A TAG exibida nas agregações é a última TAG não vazia disponível na base; não se inventa nome para ativos sem TAG na origem. A faixa de status distingue demonstração, importação e versão. Teste isolado de ingestão com cabeçalhos em português e dados fictícios confirmou TAG, série e ausência do endereço. Teste de navegador atualizado; publicação e CI ainda dependem do GitHub Actions.

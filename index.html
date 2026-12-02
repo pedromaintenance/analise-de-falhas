@@ -5,7 +5,7 @@
 @media(max-width:600px){header{gap:12px;padding:16px}header .pm-brand{width:180px}header .right{margin-left:0}header .eyebrow{font-size:10px}}
 
 /* Mobile field workstation v0.3.1 */
-.mobile-nav,.mobile-filter-status,.mobile-table-switch,.mobile-bottom-pager{display:none}
+.mobile-nav,.mobile-filter-status,.mobile-table-switch,.pm-table-pager.mobile-bottom-pager{display:none}
 #pmDataPanel>summary,#pmFiltersPanel>summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:44px;font-size:14px}
 #pmDataPanel>summary::-webkit-details-marker,#pmFiltersPanel>summary::-webkit-details-marker{display:none}
 #pmDataPanel>summary::after,#pmFiltersPanel>summary::after{content:'▾';margin-left:auto;color:var(--gold)}
@@ -99,7 +99,7 @@ body.pm-compact-table .scroll.pm-table tbody{display:table-row-group}
 body.pm-compact-table .scroll.pm-table tbody tr{display:table-row;padding:0;margin:0}
 body.pm-compact-table .scroll.pm-table tbody td{display:table-cell;padding:9px;border-bottom:1px solid var(--line)}
 body.pm-compact-table .scroll.pm-table tbody td::before{display:none}
-.pm-table-pager{justify-content:space-between}.mobile-bottom-pager{display:flex}
+.pm-table-pager{justify-content:space-between}.pm-table-pager.mobile-bottom-pager{display:flex}
 footer{margin-top:18px;font-size:11px}
 }
 @media(max-width:350px){header .pm-brand{width:125px}main{padding-left:8px;padding-right:8px}.kpi{padding:8px}.fleet{grid-template-columns:minmax(0,1fr)}.mobile-nav>button{font-size:9px}.mobile-nav svg{width:19px;height:19px}}
@@ -281,7 +281,7 @@ const pmMobileMQ=window.matchMedia('(max-width:760px)');
 const pmDataToolbar=$('file').closest('.toolbar');
 const pmFilterPanel=$('range').closest('.panel');
 function pmWrapPanel(node,id,label,moveChildren){const d=document.createElement('details');d.id=id;d.className='panel';d.open=true;const s=document.createElement('summary');s.textContent=label;d.append(s);node.before(d);if(moveChildren){while(node.firstChild)d.append(node.firstChild);node.remove()}else d.append(node);return d}
-const pmDataDetails=pmWrapPanel(pmDataToolbar,'pmDataPanel','Base de dados e exportação',false);
+const pmDataDetails=pmWrapPanel(pmDataToolbar,'pmDataPanel','Importar arquivo / exportar',false);
 const pmFilterDetails=pmWrapPanel(pmFilterPanel,'pmFiltersPanel','Filtros e período',true);
 const pmFilterStatus=document.createElement('span');pmFilterStatus.className='mobile-filter-status';pmFilterDetails.querySelector('summary').append(pmFilterStatus);
 function pmUpdateFilterStatus(){const ids=[...filters,'pmMachine','pmCondition','pmOperator','search'];let active=ids.filter(id=>n($(id)?.value)).length;let start=$('start').value,end=$('end').value;pmFilterStatus.textContent=(active?active+' filtro(s) · ':'')+(start&&end?start.slice(8,10)+'/'+start.slice(5,7)+' – '+end.slice(8,10)+'/'+end.slice(5,7):'Todo período')}

@@ -16,7 +16,7 @@ const bodyIds={triage:'groups',records:'rows',glossary:'gRows',dossier:'pmDossie
 export function createTables(){
  const entries=new Map();
  const desktop=window.matchMedia('(min-width:761px)');
- function hide(key){const e=entries.get(key);if(e)e.section.classList.remove('pm-modern-table-ready')}
+ function hide(key){const e=entries.get(key);if(e){e.section.classList.remove('pm-modern-table-ready');e.box.hidden=true}}
  function show(key,rows){
   if(!desktop.matches||!columns[key])return;
   const section=document.getElementById(key),body=document.getElementById(bodyIds[key]);
@@ -31,7 +31,7 @@ export function createTables(){
    try{
     box.hidden=false;
     e.table=new Tabulator(grid,{data:rows,columns:columns[key],layout:'fitDataStretch',height:'min(65vh, 720px)',pagination:true,paginationSize:50,paginationSizeSelector:[25,50,100],paginationCounter:'rows',placeholder:'Sem registros no recorte',locale:'pt-br',langs:{'pt-br':{pagination:{page_size:'Linhas',page_title:'Página',first:'Primeira',first_title:'Primeira página',last:'Última',last_title:'Última página',prev:'Anterior',prev_title:'Página anterior',next:'Próxima',next_title:'Próxima página',all:'Todas',counter:{showing:'Exibindo',of:'de',rows:'linhas',pages:'páginas'}}}},columnDefaults:{resizable:true,headerSort:true,tooltip:false},renderVertical:'virtual'});
-    e.table.on('tableBuilt',()=>{e.built=true;e.section.classList.add('pm-modern-table-ready');e.table.replaceData(e.latest).catch(()=>hide(key))});reset.onclick=()=>{e.table.clearHeaderFilter();e.table.clearSort()};
+    e.table.on('tableBuilt',()=>{e.built=true;e.table.replaceData(e.latest).then(()=>{e.section.classList.add('pm-modern-table-ready')}).catch(()=>hide(key))});reset.onclick=()=>{e.table.clearHeaderFilter();e.table.clearSort()};
    }catch(err){box.hidden=true;hide(key);console.warn('Tabela nativa preservada.',err.message)}
   }else{
    e.latest=rows;

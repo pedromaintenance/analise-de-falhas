@@ -1,4 +1,4 @@
-# Pedro Maintenance — Fault Intelligence v0.4.4 (local investigation history)
+# Pedro Maintenance — Fault Intelligence v0.4.5 (public beta)
 
 Ferramenta independente de triagem de alarmes e construção de glossário de códigos. Não é um sistema de diagnóstico homologado, nem substitui literatura OEM, avaliação de segurança ou o sistema oficial de manutenção.
 
@@ -120,3 +120,9 @@ A anonimização se aplica apenas aos dados destinados ao desenvolvimento, demon
 - A demonstração continua sintética e é identificada nos casos. O cliente mantém TAG e série reais na sessão e nos casos que autorizar salvar. O texto livre é de responsabilidade do usuário; não inserir dados desnecessários. O armazenamento é dependente do navegador, perfil e origem e pode ser perdido por limpeza de dados ou políticas de retenção.
 - Contratos puros de captura, exclusão de campos não permitidos, limites e revisão exercitados; testes Vitest e Playwright de autorização, persistência, reabertura, edição e exclusão adicionados. A execução real do IndexedDB e o build/CI completo ainda precisam de confirmação. Todas as 12 bibliotecas planejadas estão agora presentes no código da branch; não equivale a homologação.
 - Próxima etapa: v0.4.5, consolidação: confirmar versões, gerar lockfile, executar instalação/build/testes desktop e mobile, corrigir regressões e só então promover ao main/Pages. A integração FMEA e diagnóstico diferencial vêm depois da homologação.
+
+## v0.4.5 — Consolidação para beta pública
+
+- Revisão de sintaxe conjunta dos seis scripts clássicos, validação da soma dos contadores e preservação dos campos técnicos de fabricante, modelo, família e fonte; TAG e série originais permanecem locais. A localização não integra o modelo.
+- Vite atualizado para 7.3.8. CI utiliza npm ci quando há lockfile versionado; na primeira instalação gera e retém o lockfile como artefato para revisão. Testes unitários, build e testes Playwright permanecem obrigatórios para publicar no Pages. Relatórios de navegador são retidos para diagnóstico.
+- Beta pública solicitada para avaliação; a integração de código não equivale à homologação. A execução real do CI e a ingestão dos quatro arquivos reais precisam ser confirmadas. Não publicar arquivos reais ou casos locais no repositório.

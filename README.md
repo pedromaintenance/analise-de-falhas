@@ -146,3 +146,7 @@ Nova seção Monitoramento > Comparativo de falhas. Presets de presença por equ
 ## v0.4.10 — Comparativo legível
 
 Séries positivas selecionadas antes de classificar categorias pelo valor realmente exibido; eixos e legendas vazios ocultados, CSV integral preservado. Ordenação nominal reorganiza os maiores. Visual automático responsivo, barras horizontais com rótulos multilinha, colunas sem inclinação, mapa de calor esparso e ranking de ativos distintos por falha. Ativos distintos por célula não são aditivos entre falhas. Testes de regressão adicionados.
+
+## v0.4.11 — Perfis e exploração comparativa
+
+Perfis locais opt-in (até 40), com configuração visual, filtros técnicos opcionais e seleção técnica opcional. Não salva datas nem filtros de ativo individual; nomes e descrições livres podem conter texto operacional, use perfil autorizado. Aplicação aborta se filtro salvo não existir na base. Seleção e remoção em lote de resultados pesquisados, cobertura do valor conhecido e legenda completa da matriz. Exportação SVG com cabeçalho, período, cobertura e legenda multilinha, incluindo identificação das séries longas da matriz e escala de cor coerente. Não há sincronização. Testes desktop/mobile adicionados.
